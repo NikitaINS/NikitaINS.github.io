@@ -625,6 +625,38 @@ function ContactSection() {
 /*  PROJECTS                                                           */
 /* ------------------------------------------------------------------ */
 
+function OpenSource() {
+  const { lang } = useLang();
+  const ru = lang === "ru";
+  const projects = [
+    ["Zabbix Parse Editor", "zabbix-parse-editor", "YAML", ru ? "Редактируйте шаблоны без установки ПО. Сравните изменения и сохраните отдельную копию." : "Edit templates offline, compare changes and save a separate copy."],
+    ["Zabbix AI Describer", "zabbix-ai-describer", "JSON · Open WebUI", ru ? "Правьте описания вручную или подключите Open WebUI. Черновики остаются на рабочем месте." : "Review descriptions by hand or connect Open WebUI. Save drafts locally."],
+    ["Zabbix Templates", "zabbix-templates", "HPE · Oracle", ru ? "Мониторинг StoreOnce и Oracle 11g. Общий шаблон SEMI-MIB и 20 SQL-запросов." : "Monitor StoreOnce and Oracle 11g with shared SEMI-MIB discovery and 20 SQL queries."],
+  ];
+  return (
+    <section id="opensource" className="py-20 scroll-mt-16" style={{background:"var(--pastel-cream)"}}>
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionLabel text="Open source" />
+        <h2 className="text-3xl font-bold mb-7">{ru ? "Инструменты для Zabbix" : "Tools for Zabbix"}</h2>
+        <div className="grid md:grid-cols-3 gap-5">
+          {projects.map(([name, slug, stack, summary]) => (
+            <Card key={slug} className="p-6 border-0 shadow-sm flex flex-col gap-3">
+              <span className="text-xs font-mono">{stack}</span>
+              <h3 className="text-xl font-semibold">{name}</h3>
+              <p className="text-sm leading-relaxed grow">{summary}</p>
+              <div className="flex gap-5 text-sm underline underline-offset-4">
+                <a href={`https://github.com/NikitaINS/${slug}`}>GitHub</a>
+                <a href={`https://github.com/NikitaINS/${slug}/releases`}>{ru ? "Релизы" : "Releases"}</a>
+              </div>
+            </Card>
+          ))}
+        </div>
+        <a className="inline-flex gap-2 items-center mt-6 font-medium hover:underline" href="https://github.com/NikitaINS">github.com/NikitaINS <ExternalLink size={15}/></a>
+      </div>
+    </section>
+  );
+}
+
 function ProjectsSection() {
   const { t } = useLang();
   return (
@@ -741,6 +773,7 @@ export default function Home() {
           <main className="flex-1">
             <HeroSection />
             <AboutSection />
+            <OpenSource />
             <ExperienceSection />
             <SkillsSection />
             <EducationSection />
